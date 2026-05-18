@@ -1,0 +1,70 @@
+# ============================================================================
+# .gitignore for github.com/themediatrust/ios-msdk-cocoapods
+#
+# This repo is a CocoaPods spec source for TMTMediaFilterSDK. It hosts
+# .podspec files under Specs/7/c/d/TMTMediaFilterSDK/<version>/. It MUST NOT
+# contain SDK source code, debug artifacts, build artifacts, or any secrets.
+# The SDK source code stays on Bitbucket (themediatrust/ios_msdk). The
+# xcframework binary stays on S3.
+#
+# Patterns below deny those families by default. The `.podspec` files are
+# intentionally NOT denied because they ARE the artifact this repo exists
+# to distribute.
+# ============================================================================
+
+# --- Local development hygiene ---------------------------------------------
+.DS_Store
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+DerivedData/
+.swiftpm/
+xcuserdata/
+*.xcuserstate
+.build/
+
+# --- SDK source code: must never land here ---------------------------------
+# SDK source lives on Bitbucket (themediatrust/ios_msdk), not on github.
+*.swift
+*.h
+*.m
+*.mm
+*.c
+*.cc
+*.cpp
+*.hpp
+*.modulemap
+*.xcodeproj/
+*.xcworkspace/
+**/Sources/
+**/Tests/
+
+# --- Compiled binaries: live on S3, not in the repo ------------------------
+*.xcframework/
+*.xcframework.zip
+*.framework/
+*.a
+*.dylib
+*.o
+
+# --- Debug / symbol artifacts ----------------------------------------------
+*.dSYM/
+*.dSYM.zip
+*.pdb
+
+# --- Internal-only project files (live in the Bitbucket source repo) -------
+Podfile
+Podfile.lock
+fastlane/
+bitbucket-pipelines.yml
+terraform_runner/
+InternalTestApp*/
+
+# --- Secrets ---------------------------------------------------------------
+.env
+.env.*
+*.p12
+*.pem
+*.cer
+*.mobileprovision
+AuthKey_*.p8
+fastlane/*.json
