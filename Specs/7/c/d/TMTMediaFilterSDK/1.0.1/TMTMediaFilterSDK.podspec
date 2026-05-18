@@ -10,7 +10,7 @@ Pod::Spec.new do |spec|
   spec.name = "TMTMediaFilterSDK"
   spec.version = "1.0.1"
   spec.summary = "The Media Trust MediaFilterSDK is a library for filtering malicious ads"
-  spec.description = "A short description of MediaFilterSDK."
+  spec.description = "The Media Trust MediaFilterSDK protects mobile publishers from malicious and policy-violating ads by inspecting ad creatives at render time across the major iOS ad networks."
   spec.homepage = "https://themediatrust.com"
   spec.license = "Proprietary"
   spec.author = { "The Media Trust"  => "info@themediatrust.com" }
