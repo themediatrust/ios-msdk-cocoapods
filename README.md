@@ -27,16 +27,18 @@ Then declare the dependency:
 ```ruby
 target 'YourApp' do
   use_frameworks!
-  pod 'TMTMediaFilterSDK', '~> 1.3'
+  pod 'TMTMediaFilterSDK', '~> 1.6'
 end
 ```
 
 Run `pod install`.
 
+CocoaPods trunk stops accepting new pod versions on December 2, 2026, so TMTMediaFilterSDK versions released after that date cannot be added to trunk. Add this spec source to your `Podfile` even if you install from trunk today.
+
 ### Alternative: direct podspec URL (one-off, not recommended)
 
 ```ruby
-pod 'TMTMediaFilterSDK', :podspec => 'https://raw.githubusercontent.com/themediatrust/ios-msdk-cocoapods/main/Specs/7/c/d/TMTMediaFilterSDK/1.3.0/TMTMediaFilterSDK.podspec'
+pod 'TMTMediaFilterSDK', :podspec => 'https://raw.githubusercontent.com/themediatrust/ios-msdk-cocoapods/main/Specs/7/c/d/TMTMediaFilterSDK/1.6.1/TMTMediaFilterSDK.podspec'
 ```
 
 This works but loses the version range / update-tracking benefits of having the repo as a proper spec source.
@@ -47,7 +49,7 @@ This works but loses the version range / update-tracking benefits of having the 
 import MediaFilterSDK
 
 // Initialize the SDK during app launch.
-MediaFilter.configure(apiKey: "YOUR_API_KEY")
+MediaFilter.initialize(token: <#CONFIGURATION_TOKEN#>, debugMode: false)
 ```
 
 See the integration guide for full setup including ad-network adapters.

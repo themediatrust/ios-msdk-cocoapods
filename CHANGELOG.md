@@ -6,9 +6,30 @@ This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.htm
 
 ## [Unreleased]
 
+### Fixed
+
+- Added `CocoaPods-version.yml` declaring the sharded `Specs/7/c/d/` layout. Without it CocoaPods looked for `Specs/TMTMediaFilterSDK` and found no versions, so this repo did not work as a spec source; a `Podfile` that also listed the trunk CDN silently installed the pod from trunk instead.
+- Added the podspecs for 1.4.0, 1.5.0, 1.6.0 and 1.6.1, which had been published only to CocoaPods trunk.
+
+## [1.6.1] - 2026-09-24
+
+Latest published release. Internal cleanup; the public API is unchanged from 1.6.0.
+
+## [1.6.0] - 2026-09-14
+
+Adds native ad scanning: native ads passed to `MediaFilter.addNative` are checked by the Media Filter script.
+
+## [1.5.0] - 2026-07-31
+
+SDK release; filter behavior and adapter changes are in the publisher release notes.
+
+## [1.4.0] - 2026-06-09
+
+SDK release; filter behavior and adapter changes are in the publisher release notes.
+
 ## [1.3.0] - 2026-04-14
 
-Latest published release. Adds Facebook Audience Network and InMobi adapter support.
+Adds Facebook Audience Network and InMobi adapter support.
 
 ## Historical versions hosted
 
@@ -20,6 +41,10 @@ Latest published release. Adds Facebook Audience Network and InMobi adapter supp
 - 1.2.2 (2026-01-26)
 - 1.2.3 (2026-04-03)
 - 1.3.0 (2026-04-14)
+- 1.4.0 (2026-06-09)
+- 1.5.0 (2026-07-31)
+- 1.6.0 (2026-09-14)
+- 1.6.1 (2026-09-24)
 
 A few intermediate versions (1.1.2, 1.2.1, 1.2.4) exist on the Android side but were not published as iOS releases. They are absent from this repo intentionally.
 
