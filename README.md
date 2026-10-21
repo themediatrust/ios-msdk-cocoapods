@@ -49,7 +49,7 @@ This works but loses the version range / update-tracking benefits of having the 
 import MediaFilterSDK
 
 // Initialize the SDK during app launch.
-MediaFilter.initialize(token: <#CONFIGURATION_TOKEN#>, debugMode: false)
+MediaFilter.initialize(hash: <#CONFIGURATION_HASH#>, debugMode: false)
 ```
 
 See the integration guide for full setup including ad-network adapters.
